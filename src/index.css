@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* OffsetX Design System */
+    --background: 171 21% 45%; /* Teal Green */
+    --foreground: 0 0% 100%; /* White */
+
+    --card: 171 32% 42%; /* Ocean Green */
+    --card-foreground: 0 0% 100%;
+
+    --popover: 171 32% 38%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 52 71% 63%; /* Yellow Sun */
+    --primary-foreground: 152 29% 18%;
+
+    --secondary: 171 32% 42%; /* Ocean Green */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 171 21% 38%;
+    --muted-foreground: 0 0% 85%;
+
+    --accent: 152 29% 32%; /* Dark Green Leaves */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 171 21% 55%;
+    --input: 171 21% 50%;
+    --ring: 52 71% 63%;
+
+    --radius: 0.75rem;
+
+    /* Custom OffsetX Colors */
+    --yellow-sun: 52 71% 63%;
+    --teal-green: 171 21% 45%;
+    --dark-green: 152 29% 32%;
+    --ocean-green: 171 32% 42%;
+    --pure-white: 0 0% 100%;
+
+    /* Gradients */
+    --gradient-ocean: linear-gradient(135deg, hsl(171 32% 42%) 0%, hsl(171 21% 45%) 100%);
+    --gradient-sun: linear-gradient(135deg, hsl(52 71% 63%) 0%, hsl(45 75% 55%) 100%);
+    --gradient-forest: linear-gradient(135deg, hsl(152 29% 32%) 0%, hsl(171 32% 42%) 100%);
+
+    /* Shadows */
+    --shadow-card: 0 4px 24px -4px rgba(0, 0, 0, 0.15);
+    --shadow-elevated: 0 8px 32px -8px rgba(0, 0, 0, 0.2);
+    --shadow-glow: 0 0 40px rgba(230, 216, 91, 0.3);
+
+    /* Sidebar tokens for compatibility */
+    --sidebar-background: 171 32% 38%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 52 71% 63%;
+    --sidebar-primary-foreground: 152 29% 18%;
+    --sidebar-accent: 171 21% 50%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 171 21% 50%;
+    --sidebar-ring: 52 71% 63%;
+  }
+
+  .dark {
+    --background: 171 25% 12%;
+    --foreground: 0 0% 98%;
+    --card: 171 25% 16%;
+    --card-foreground: 0 0% 98%;
+    --popover: 171 25% 14%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 52 71% 63%;
+    --primary-foreground: 152 29% 18%;
+    --secondary: 171 32% 25%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 171 25% 20%;
+    --muted-foreground: 0 0% 70%;
+    --accent: 152 29% 25%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 171 25% 25%;
+    --input: 171 25% 25%;
+    --ring: 52 71% 63%;
+    --sidebar-background: 171 25% 14%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 52 71% 63%;
+    --sidebar-primary-foreground: 152 29% 18%;
+    --sidebar-accent: 171 25% 22%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 171 25% 22%;
+    --sidebar-ring: 52 71% 63%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-md border border-white/10 shadow-lg;
+  }
+
+  .metric-card {
+    @apply bg-card/90 backdrop-blur-sm rounded-xl p-6 border border-white/10 
+           transition-all duration-300 hover:scale-[1.02] hover:shadow-xl;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-yellow-300;
+  }
+
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .nav-link {
+    @apply relative px-4 py-2 text-foreground/80 font-medium transition-colors duration-200
+           hover:text-foreground after:absolute after:bottom-0 after:left-0 after:h-0.5 
+           after:w-0 after:bg-primary after:transition-all after:duration-300 
+           hover:after:w-full;
+  }
+
+  .nav-link-active {
+    @apply text-foreground after:w-full;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-counter {
+    animation: counter 2s ease-out forwards;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes counter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
